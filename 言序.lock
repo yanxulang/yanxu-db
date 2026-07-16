@@ -1,11 +1,12 @@
 lock_version = 2
-manifest_checksum = "666c6ce59eb7530aa3b3e073883c8c48ccf014e0ead003f800e585e7dedf4b3b"
+manifest_checksum = "2d2966177f00bf23150aef6efc73b1d24be9a6567d22ccbf8189961cbaa15068"
 target = "aarch64-apple-darwin"
 generator = "1.1.11"
 
 [root_dependencies]
 "言录" = "言录@1.0.0#4aa44851d793-c54abeddd65b8ba4"
 "言据" = "言据@1.2.0#9f376cc5bbdb-def74ca3b32fd504"
+"言时" = "言时@1.0.0#13e245bbcadb-79cfd198d3944422"
 
 [root_dev_dependencies]
 
@@ -41,3 +42,19 @@ minimum_yanxu = ">=1.1.6"
 
 [package.exports]
 "默认" = "src/言据.yx"
+
+[[package]]
+id = "言时@1.0.0#13e245bbcadb-79cfd198d3944422"
+name = "言时"
+version = "1.0.0"
+source = "git:https://github.com/yanxulang/yanxu-datetime.git"
+revision = "5e6322bd3ba9301c1db6fe12978fe3fab8bea535"
+checksum = "79cfd198d3944422c4cd058533d29daaa35b5cc6778055205f97e3cd6ebe695f"
+entry = "src/言时.yx"
+target = "aarch64-apple-darwin"
+minimum_yanxu = ">=1.1.6"
+
+[package.dependencies]
+
+[package.exports]
+"默认" = "src/言时.yx"
