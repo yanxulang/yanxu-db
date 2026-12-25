@@ -6,7 +6,7 @@
 
 ```toml
 [依赖]
-言库 = { git = "https://github.com/yanxulang/yanxu-db.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言库 = { git = "https://github.com/yanxulang/yanxu-db.git", 修订 = "v1.1.0", 版 = "^1.1" }
 ```
 
 最低支持言序 1.2.1。包本身不申请文件、网络、监听、环境、进程或原生扩展权限；具体驱动按自己的实现边界声明权限。
