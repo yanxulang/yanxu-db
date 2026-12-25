@@ -21,8 +21,8 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: v1.1.11
-      - name: 构建言序 1.1.11
+          ref: v1.2.1
+      - name: 构建言序 1.2.1
         run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --bin yanxu
       - name: 清单、权限与文档结构
         shell: sh
@@ -37,7 +37,7 @@ jobs:
           test "$(find integration -type f -name '*.yx' | wc -l)" -eq 1
           grep -F '版本 = "1.0.0"' 言序.toml
           grep -F '公 定 版本：文 为 「1.0.0」；' src/言库.yx
-          grep -F '言序 = ">=1.1.11"' 言序.toml
+          grep -F '言序 = ">=1.2.1"' 言序.toml
           grep -F '修订 = "v1.2.0"' 言序.toml
           test "$(grep -F '修订 = "v1.0.0"' 言序.toml | wc -l)" -eq 2
           grep -F '许可 = "MIT"' 言序.toml
@@ -100,7 +100,7 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard)"
 
   compatibility:
-    name: 言序 1.1.11 · ${{ matrix.os }}
+    name: 言序 1.2.1 · ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     strategy:
@@ -113,7 +113,7 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu-compatibility
-          ref: v1.1.11
+          ref: v1.2.1
       - name: 构建言序工具链
         run: cargo build --manifest-path .yanxu-compatibility/Cargo.toml --locked --bin yanxu
       - name: 跨平台树与字节码验证
