@@ -2,16 +2,15 @@
 
 ## 开发环境
 
-- 言序 1.1.11；
+- 言序 1.2.1；
 - Git；
 - 能访问清单中三个稳定依赖标签的本地包缓存或网络。
 
 ## 本地检查
 
 ```sh
-yanxu 格 --写 src/言库.yx
-find tests examples benchmarks integration -name '*.yx' -exec yanxu 格 --写 {} \;
-yanxu 查 src/言库.yx
+find src tests examples benchmarks integration -name '*.yx' -exec yanxu 格 --写 {} \;
+find src tests examples benchmarks integration -name '*.yx' -exec yanxu 查 {} \;
 yanxu 试 tests --json
 for file in tests/*.yx; do yanxu 字节 "$file"; done
 for file in examples/*.yx integration/*.yx; do yanxu "$file"; yanxu 字节 "$file"; done
