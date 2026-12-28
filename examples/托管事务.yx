@@ -18,7 +18,7 @@
     定 余额：数 为 事务.查询（「SELECT balance FROM accounts WHERE id = $1」，【1】）.标量（）；
     事务.执行（「UPDATE accounts SET balance = balance - $1 WHERE id = $2」，【25，1】）；
     事务.提交后（提交后）；
-    归 （余额 减 25）；
+    归 余额 减 25；
 终
 
 定 连接 为 言库.函数连接（「postgresql」，言库.PostgreSQL方言（），执行器）；

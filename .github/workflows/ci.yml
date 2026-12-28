@@ -21,25 +21,24 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: v1.2.1
-      - name: 构建言序 1.2.1
-        run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --bin yanxu
+          ref: v2.0.0
+      - name: 构建言序 2.0.0
+        run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
       - name: 清单、权限与文档结构
         shell: sh
         run: |
           set -eu
-          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/debug/yanxu"
+          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           "$yanxu" 包 .
           for file in README.md LICENSE CHANGELOG.md COMPATIBILITY.md SECURITY.md CONTRIBUTING.md docs/API.md docs/GUIDE.md docs/ARCHITECTURE.md docs/DRIVER_AUTHORING.md docs/ERRORS.md docs/MIGRATION.md docs/PERFORMANCE.md docs/SECURITY_MODEL.md docs/RELEASE_NOTES_1.0.0.md; do test -s "$file"; done
           test "$(find tests -type f -name '*.yx' | wc -l)" -eq 10
           test "$(find examples -type f -name '*.yx' | wc -l)" -eq 3
           test "$(find benchmarks -type f -name '*.yx' | wc -l)" -eq 2
           test "$(find integration -type f -name '*.yx' | wc -l)" -eq 1
-          grep -F '版本 = "1.1.0"' 言序.toml
-          grep -F '公 定 版本：文 为 「1.1.0」；' src/言库.yx
-          grep -F '言序 = ">=1.2.1"' 言序.toml
-          grep -F '修订 = "v1.2.0"' 言序.toml
-          test "$(grep -F '修订 = "v1.0.0"' 言序.toml | wc -l)" -eq 2
+          grep -F '版本 = "2.0.0"' 言序.toml
+          grep -F '公 定 版本：文 为 「2.0.0」；' src/言库.yx
+          grep -F '言序 = ">=2.0.0"' 言序.toml
+          test "$(grep -F '修订 = "v2.0.0"' 言序.toml | wc -l)" -eq 3
           grep -F '许可 = "MIT"' 言序.toml
           grep -F '文件 = []' 言序.toml
           grep -F '网络 = []' 言序.toml
@@ -52,7 +51,7 @@ jobs:
         shell: sh
         run: |
           set -eu
-          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/debug/yanxu"
+          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           find src tests examples benchmarks integration -type f -name '*.yx' -print | while IFS= read -r file; do
             "$yanxu" 格 "$file" | cmp - "$file"
             "$yanxu" 查 "$file"
@@ -66,7 +65,7 @@ jobs:
         shell: sh
         run: |
           set -eu
-          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/debug/yanxu"
+          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           export YANXU_CACHE="$RUNNER_TEMP/yanxu-cache"
           "$yanxu" 试 tests --并发 2 --超时 60000 --json > "$RUNNER_TEMP/spec.json"
           jq -e '.summary.failed == 0 and .summary.passed == 10' "$RUNNER_TEMP/spec.json"
@@ -86,7 +85,7 @@ jobs:
         shell: sh
         run: |
           set -eu
-          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/debug/yanxu"
+          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           export YANXU_CACHE="$RUNNER_TEMP/yanxu-cache"
           cp 言序.lock "$RUNNER_TEMP/lock.before"
           "$yanxu" 包 锁 .
@@ -100,31 +99,31 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard)"
 
   compatibility:
-    name: 言序 1.2.1 · ${{ matrix.os }}
+    name: 言序 2.0.0 · ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-15, windows-latest]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
           repository: YanXuLang/yanxu
           path: .yanxu-compatibility
-          ref: v1.2.1
+          ref: v2.0.0
       - name: 构建言序工具链
-        run: cargo build --manifest-path .yanxu-compatibility/Cargo.toml --locked --bin yanxu
+        run: cargo build --manifest-path .yanxu-compatibility/Cargo.toml --locked --release --bin yanxu
       - name: 跨平台树与字节码验证
         shell: bash
         run: |
           set -euo pipefail
           if [[ "$RUNNER_OS" == "Windows" ]]; then
-            yanxu="$GITHUB_WORKSPACE/.yanxu-compatibility/target/debug/yanxu.exe"
+            yanxu="$GITHUB_WORKSPACE/.yanxu-compatibility/target/release/yanxu.exe"
             export YANXU_CACHE="$(cygpath -w "$RUNNER_TEMP/yanxu-cache")"
           else
-            yanxu="$GITHUB_WORKSPACE/.yanxu-compatibility/target/debug/yanxu"
+            yanxu="$GITHUB_WORKSPACE/.yanxu-compatibility/target/release/yanxu"
             export YANXU_CACHE="$RUNNER_TEMP/yanxu-cache"
           fi
           "$yanxu" --version
